@@ -1,36 +1,21 @@
-# ⚡ Life RPG — Deploy Talimatları
+# Finans
 
-## Vercel'e Deploy (5 dakika)
+Kişisel gelir, gider ve birikim takibi. React + Vite, Vercel'de yayında.
 
-### Yöntem 1: Sürükle-Bırak (En Kolay)
-1. vercel.com → giriş yap (GitHub/Google ile)
-2. Dashboard → "Add New Project"
-3. "Or deploy without a Git repository" → **"Deploy"** butonuna tıkla  
-4. Bu klasörü sürükle-bırak yap
-5. Build ayarları otomatik algılanır → **Deploy** et
-6. URL'in hazır! Hem PC hem telefonda açılır.
+## Neler var
+- **Panel:** aylık gelir, net gider, birikim, kalan; harcama limiti (₺ ya da gelirin %'si, kira ve fatura hariç); son 6 ay grafiği; kiracı payları düşülmüş ev gideri; ihtiyaç / istek / gereksiz dağılımı; kategoriler; geri alınacak borçlar.
+- **Hareketler:** aya göre liste, tür ve kategori filtresi, arama, dokununca düzenle/sil.
+- **Fren:** son 7 günde istek alımı sınırı ve "almak istediğim" listesi (bekleme süresi dolmadan Aldım açılmaz; vazgeçilen tutarlar toplanır).
+- **Hedefler:** tatil, ödül, acil fon gibi hedeflere birikim.
+- **Ayarlar:** limit, fren, JSON yedek indir/yükle, örnek veri.
 
-### Yöntem 2: GitHub ile (Otomatik güncelleme)
-1. github.com → "New repository" → "life-rpg" adıyla oluştur
-2. Bu klasörü GitHub'a yükle
-3. vercel.com → "Import Git Repository" → seç → Deploy
+## Veri
+Veriler yalnızca tarayıcının localStorage'ında (`finans_v1`). Repo herkese açık olduğu için kodda gerçek tutar yoktur. Cihazlar arası geçiş için Ayarlar > Yedek indir / yükle.
 
----
+Eski Life RPG kodu `legacy/LifeRPG.jsx` içinde duruyor (derlemeye girmez).
 
-## Lokal Test (isteğe bağlı)
+## Lokal
 ```bash
 npm install
 npm run dev
 ```
-Tarayıcıda: http://localhost:5173
-
----
-
-## Supabase Bilgileri (zaten kodda mevcut)
-- URL: https://xtekvfwgjbxlkpexgerd.supabase.co
-- Tablo: user_state
-
-## Notlar
-- Her cihazdan aynı URL'i aç → veri otomatik senkron
-- İnternetsizken localStorage'dan çalışır, bağlantı gelince senkronize eder
-- Sağ üstteki nokta: 🟡 kaydediliyor → 🟢 senkron tamam
