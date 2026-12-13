@@ -6,6 +6,7 @@ import TxForm from "./TxForm.jsx";
 import Fren from "./Fren.jsx";
 import Hedefler from "./Hedefler.jsx";
 import Ayarlar from "./Ayarlar.jsx";
+import useSync from "./useSync.js";
 
 const TABS = [
   { id: "panel", label: "Panel", icon: "◉" },
@@ -34,7 +35,10 @@ export default function App() {
     return () => window.removeEventListener("hashchange", on);
   }, []);
 
-  const update = useCallback((fn) => setState((s) => ({ ...s, ...fn(s) })), []);
+  // Kullanıcı değişikliklerine zaman damgası: eşitlemede yeni olan kazanır.
+  const update = useCallback((fn) => setState((s) => ({ ...s, ...fn(s), savedAt: Date.now() })), []);
+  const replace = useCallback((next) => setState({ ...next, savedAt: Date.now() }), []);
+  const sync = useSync(state, setState);
   const notify = useCallback((msg) => {
     setToast(msg);
     clearTimeout(window.__t);
@@ -61,7 +65,7 @@ export default function App() {
     <div className="app">
       <header className="top">
         <h1>Finans</h1>
-        <span className="muted small">Veriler bu cihazda</span>
+        <a className="muted small sync-chip" href="#ayar">{syncLabel(sync)}</a>
       </header>
 
       <main>
@@ -72,7 +76,7 @@ export default function App() {
             <div className="row gap wrap">
               <button className="btn primary" onClick={() => setForm({})}>İlk kaydı ekle</button>
               <a className="btn" href="#ayar">Yedek dosyası yükle</a>
-              <button className="btn" onClick={() => { setState(sampleState()); notify("Örnek veri yüklendi"); }}>Örnek veriyle aç</button>
+              <button className="btn" onClick={() => { replace(sampleState()); notify("Örnek veri yüklendi"); }}>Örnek veriyle aç</button>
             </div>
           </div>
         ) : null}
@@ -82,7 +86,7 @@ export default function App() {
             {tab === "hareket" && <Hareketler {...ctx} />}
             {tab === "fren" && <Fren {...ctx} />}
             {tab === "hedef" && <Hedefler {...ctx} />}
-            {tab === "ayar" && <Ayarlar {...ctx} replace={setState} />}
+            {tab === "ayar" && <Ayarlar {...ctx} replace={replace} sync={sync} />}
           </>
         ) : null}
       </main>
@@ -102,4 +106,11 @@ export default function App() {
       {toast && <div className="toast" role="status">{toast}</div>}
     </div>
   );
+}
+
+function syncLabel({ user, status }) {
+  if (!user) return "Veriler bu cihazda";
+  if (status.kind === "busy") return "Eşitleniyor…";
+  if (status.kind === "err") return "Eşitleme hatası";
+  return "Eşitlendi";
 }

@@ -118,3 +118,8 @@ div.alert:not(.card) { padding: 10px 12px; border: 1px solid var(--waste); }
 
 .toast { position: fixed; left: 50%; bottom: calc(150px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 99px; font-weight: 600; z-index: 20; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Eşitleme */
+.stack { display: flex; flex-direction: column; gap: 8px; }
+.neg { color: var(--bad); }
+.sync-chip { text-decoration: none; }

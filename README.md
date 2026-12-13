@@ -19,3 +19,13 @@ Eski Life RPG kodu `legacy/LifeRPG.jsx` içinde duruyor (derlemeye girmez).
 npm install
 npm run dev
 ```
+
+## Eşitleme (isteğe bağlı)
+
+Telefon ve bilgisayarda aynı veriyi görmek için Supabase e-posta/şifre girişi kullanılır.
+
+1. Supabase projesinde SQL Editor'da `supabase/finans_state.sql` dosyasını çalıştır.
+2. Uygulamada Ayarlar > Eşitleme'den hesap aç (gerekirse e-postadaki onaya bas), sonra giriş yap.
+3. Diğer cihazda aynı hesapla giriş yap.
+
+Kural: en son değiştirilen veri kazanır. Giriş yapılmadıysa veri yalnızca o cihazda kalır.
