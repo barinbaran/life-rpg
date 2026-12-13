@@ -21,6 +21,7 @@ export const CATS = {
     { id: "abonelik", label: "Abonelik", icon: "🔁" },
     { id: "alisveris", label: "Alışveriş", icon: "🛍️" },
     { id: "bakim", label: "Berber/Bakım", icon: "✂️" },
+    { id: "havale", label: "Kişilere havale", icon: "↗️" },
     { id: "eglence", label: "Eğlence", icon: "🎟️" },
     { id: "seyahat", label: "Seyahat", icon: "✈️" },
     { id: "borc_verildi", label: "Borç verdim", icon: "🤝", loan: true },

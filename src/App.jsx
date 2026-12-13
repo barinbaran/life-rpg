@@ -18,7 +18,12 @@ const TABS = [
 export default function App() {
   const [state, setState] = useState(() => load() || DEFAULTS);
   const [tab, setTab] = useState(() => location.hash.slice(1) || "panel");
-  const [month, setMonth] = useState(thisMonth());
+  // İlk açılışta gelir kaydı olan en son aya git (ay ortasında panel boş görünmesin).
+  const [month, setMonth] = useState(() => {
+    const s = load();
+    const last = (s?.tx || []).filter((t) => t.type === "gelir" && !["kiraci", "borc_dondu"].includes(t.cat) && t.date.slice(0, 7) <= thisMonth()).map((t) => t.date.slice(0, 7)).sort().pop();
+    return last || thisMonth();
+  });
   const [form, setForm] = useState(null); // null | {} (yeni) | tx (düzenle)
   const [toast, setToast] = useState(null);
 
@@ -63,9 +68,10 @@ export default function App() {
         {empty && tab !== "ayar" ? (
           <div className="card hello">
             <h2>Başlayalım</h2>
-            <p className="muted">İlk gelirini ya da giderini ekle. Önce nasıl göründüğüne bakmak istersen örnek veriyle aç; sonra Ayarlar'dan silebilirsin.</p>
-            <div className="row gap">
+            <p className="muted">İlk gelirini ya da giderini ekle, ya da yedek dosyanı Ayarlar'dan yükle. Önce nasıl göründüğüne bakmak istersen örnek veriyle aç; sonra Ayarlar'dan silebilirsin.</p>
+            <div className="row gap wrap">
               <button className="btn primary" onClick={() => setForm({})}>İlk kaydı ekle</button>
+              <a className="btn" href="#ayar">Yedek dosyası yükle</a>
               <button className="btn" onClick={() => { setState(sampleState()); notify("Örnek veri yüklendi"); }}>Örnek veriyle aç</button>
             </div>
           </div>

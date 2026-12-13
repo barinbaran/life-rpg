@@ -50,7 +50,7 @@ div.alert:not(.card) { padding: 10px 12px; border: 1px solid var(--waste); }
 .big-num { font-family: "Space Grotesk", sans-serif; font-size: 30px; font-weight: 600; margin: 2px 0; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
-.btn { min-height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); padding: 0 16px; cursor: pointer; font-weight: 600; white-space: nowrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; min-height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); padding: 0 16px; cursor: pointer; font-weight: 600; white-space: nowrap; }
 .btn:disabled { opacity: .45; cursor: default; }
 .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .btn.danger { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 50%, var(--line)); }

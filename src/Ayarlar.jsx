@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { DEFAULTS, sampleState, today } from "./store.js";
 
-export default function Ayarlar({ state, update, replace, notify }) {
+export default function Ayarlar({ state, update, replace, notify, setMonth }) {
   const file = useRef(null);
   const setLimit = (k, v) => update((s) => ({ limit: { ...s.limit, [k]: v } }));
   const setFren = (k, v) => update((s) => ({ fren: { ...s.fren, [k]: v } }));
@@ -21,7 +21,10 @@ export default function Ayarlar({ state, update, replace, notify }) {
       const data = JSON.parse(await f.text());
       if (!Array.isArray(data.tx)) throw new Error("tx yok");
       replace({ ...DEFAULTS, ...data });
+      const last = data.tx.filter((t) => t.type === "gelir" && !["kiraci", "borc_dondu"].includes(t.cat)).map((t) => t.date.slice(0, 7)).sort().pop();
+      if (last) setMonth(last);
       notify(`${data.tx.length} kayıt yüklendi`);
+      location.hash = "panel";
     } catch {
       notify("Dosya okunamadı");
     }
